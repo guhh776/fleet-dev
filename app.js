@@ -1,0 +1,17 @@
+const PHOTOS={truck:'https://images.pexels.com/photos/6720532/pexels-photo-6720532.jpeg?auto=compress&cs=tinysrgb&w=1200',trailer:'https://images.pexels.com/photos/7019607/pexels-photo-7019607.jpeg?auto=compress&cs=tinysrgb&w=1200',pm:'https://images.pexels.com/photos/6720537/pexels-photo-6720537.jpeg?auto=compress&cs=tinysrgb&w=1200',mobile:'https://images.pexels.com/photos/7564860/pexels-photo-7564860.jpeg?auto=compress&cs=tinysrgb&w=1200',dot:'https://images.pexels.com/photos/6720501/pexels-photo-6720501.jpeg?auto=compress&cs=tinysrgb&w=1200',diag:'https://images.pexels.com/photos/6720519/pexels-photo-6720519.jpeg?auto=compress&cs=tinysrgb&w=1200',fleet:'https://images.pexels.com/photos/7019371/pexels-photo-7019371.jpeg?auto=compress&cs=tinysrgb&w=1200'};
+
+// Fill in real details here. Empty values fall back to Instagram.
+const CONFIG={phone:'',email:''},IG='https://www.instagram.com/bogg_fleet_service?hvrq=MTZ5Y2pnYnltbGtr';
+// Single data source for cards and form; replace with an API later.
+const S=[['Truck Repair','truck','Engine, drivetrain, air and electrical repairs for heavy trucks.','Clutches, U-joints, differentials, starters, alternators, harnesses and cooling.'],['Trailer Repair','trailer','Keep trailers safe, sealed and road-ready.','Doors, floors, landing gear, lights and ABS.'],['Fleet Maintenance','pm','Scheduled care that reduces unplanned downtime.','PM A, B and C schedules with service history by VIN.'],['Mobile Truck Repair','mobile','On-site service at your yard or location.','Send us the location and symptoms so we can confirm what can be done on site.'],['DOT Inspections','dot','Annual inspections with written reports.','Find and document items that need attention.'],['Engine Diagnostics','diag','Find the cause before replacing parts.','Fault codes, aftertreatment and DPF service.']];
+const $=q=>document.querySelector(q);
+if($('#cards'))$('#cards').innerHTML=S.map(([t,i,d,m])=>`<article class="card r"><div class="clip"><div class="ph" style="--img:url('${PHOTOS[i]}')"></div></div><div class="t"><h3>${t}</h3><p>${d}</p><details><summary>Learn more</summary><p>${m}</p></details></div></article>`).join('');
+const tel=CONFIG.phone.replace(/[^+\d]/g,'');
+if($('#ct'))$('#ct').innerHTML=tel?`<b>Phone</b><a href="tel:${tel}">${CONFIG.phone}</a>`+(CONFIG.email?`<br><a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`:''):`<b>Message us</b><a href="${IG}">@bogg_fleet_service on Instagram</a>`;
+const call=$('#call');if(call&&tel){call.href='tel:'+tel;call.textContent='Call '+CONFIG.phone;call.removeAttribute('target')}
+const nav=$('#nav'),mb=$('#menu'),set=v=>{nav.classList.toggle('open',v);mb.setAttribute('aria-expanded',v)};
+mb.onclick=()=>set(!nav.classList.contains('open'));nav.onclick=e=>e.target.tagName=='A'&&set(false);onkeydown=e=>e.key=='Escape'&&set(false);
+addEventListener('scroll',()=>$('header').classList.toggle('on',scrollY>10),{passive:true});
+const here=location.pathname.split('/').pop()||'index.html';nav.querySelectorAll('a:not(.b)').forEach(a=>{if(a.getAttribute('href')==here){a.classList.add('act');a.setAttribute('aria-current','page')}});
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),io.unobserve(e.target))),{threshold:.1});document.querySelectorAll('.r,.bayw').forEach(x=>io.observe(x))}
+$('#y').textContent=new Date().getFullYear();
